@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alertas Vecinales</title>
+<meta name="claude:search" content="Página de la app Alertas Vecinales para Android: explica cómo una alerta avisa a quien está a menos de 1 km, el botón de pánico con el volumen y el plan Sin conexión, con un botón para descargar el APK. Fondo nocturno casi negro, amarillo de señalización y rojo de alarma, con un celular dibujado que muestra la app. Es una landing page de descarga con instrucciones de instalación y aviso de privacidad.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111317;--band:#1b1e23;--card:#23272d;--ink:#ecede8;--mute:#9aa1aa;--line:#2e3239;--sig:#ffc72c;--neg:#14161a;--red:#e0332a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+a{color:var(--sig)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;background:var(--sig);color:var(--neg);font:700 19px/1 "Barlow Condensed",sans-serif;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(17,19,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:12px}
+nav img{width:36px;height:36px;border-radius:9px}
+nav b{font:700 22px/1 "Barlow Condensed",sans-serif;flex:1}
+nav .links{display:flex;gap:18px;font-size:15px}
+nav .links a{color:var(--mute);text-decoration:none}
+nav .btn{min-height:40px;padding:0 16px;font-size:16px}
+@media(max-width:720px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <img src="logo.png" alt="">
+  <b>Alertas Vecinales</b>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#panico">Pánico</a><a href="#plan">Plan</a><a href="#instalar">Instalar</a><a href="#privacidad">Privacidad</a></div>
+  <a class="btn dl" href="https://github.com/contrerastomasbaldricnumair-lang/alertas-vecinales/releases/latest/download/alertas-vecinales.apk">Descargar</a>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 80% 10%,#2a2410 0%,var(--bg) 55%);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 span{display:block;color:var(--mute);font-weight:600;font-size:.5em;margin-top:12px;line-height:1.2}
+.hero p{max-width:34em;margin:18px 0 26px}
+.hero .meta{font-size:14px;margin-top:12px}
+.stage{position:relative;display:grid;place-items:center;min-height:520px}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,199,44,.35);aspect-ratio:1}
+.ring.r1{width:62%}.ring.r2{width:86%;border-style:dashed;border-color:rgba(255,199,44,.2)}
+.ring b{position:absolute;right:6%;top:6%;font:600 14px Barlow;color:var(--sig);background:var(--bg);padding:2px 8px;border-radius:99px}
+.phone{position:relative;width:min(270px,70vw);aspect-ratio:9/19;background:#08090b;border-radius:38px;padding:12px;box-shadow:0 0 0 2px #3a3f47,0 30px 60px rgba(0,0,0,.6)}
+.scr{height:100%;border-radius:28px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;font-size:12px}
+.scr .bar{background:var(--red);color:#fff;padding:14px 14px 10px}
+.scr .bar b{display:block;font:700 18px "Barlow Condensed"}
+.map{height:28%;background:#1c2128;position:relative;overflow:hidden}
+.map i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,#252b33 38px 40px),repeating-linear-gradient(0deg,transparent 0 30px,#252b33 30px 32px)}
+.map u{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px;border-radius:50%;background:rgba(224,51,42,.18);border:2px solid var(--red)}
+.map s{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--red);border:3px solid #fff}
+.chat{flex:1;padding:10px;display:flex;flex-direction:column;gap:7px;justify-content:flex-end}
+.chat p{margin:0;padding:7px 10px;border-radius:12px;max-width:85%;line-height:1.35}
+.chat .sys{align-self:center;color:var(--mute);font-size:10.5px;text-align:center;padding:0}
+.chat .o{background:var(--card)}
+.chat .m{background:var(--sig);color:var(--neg);align-self:flex-end}
+.chat .o b{display:block;font-size:10px;color:var(--mute)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:460px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Alertas Vecinales<span>Avisa en segundos a quien está a menos de 1 km de ti.</span></h1>
+    <p>Mandas una alerta y la app avisa a todas las personas que están cerca en ese momento. Se abre un chat con tu ubicación en el mapa, fotos y videos, para que alguien pueda ayudarte o enterarse de lo que pasa.</p>
+    <a class="btn dl" href="https://github.com/contrerastomasbaldricnumair-lang/alertas-vecinales/releases/latest/download/alertas-vecinales.apk">Descargar para Android</a>
+    <div class="meta muted">Gratis · Android · versión 1.0.0 · APK de 112 MB</div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="ring r2"></div>
+    <div class="ring r1"><b>1 km</b></div>
+    <div class="phone"><div class="scr">
+      <div class="bar"><b>Robo</b>Hace 1 min · a 230 m de ti</div>
+      <div class="map"><i></i><u></u><s></s></div>
+      <div class="chat">
+        <p class="sys">Se avisó a las personas que están a menos de 1 km.</p>
+        <p class="o"><b>Laura</b>Se fueron en una moto roja hacia el parque.</p>
+        <p class="m">Ya vi el video, voy saliendo.</p>
+        <p class="o"><b>Don Raúl</b>Ya llamé al 911.</p>
+      </div>
+    </div></div>
+  </div>
+</div></header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:28px;background:var(--line);border-radius:16px;overflow:hidden}
+.steps div{background:var(--band);padding:22px}
+.steps h3{font-size:24px;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute);font-size:16px}
+.steps div:first-child h3{color:var(--red)}
+h2{font-size:clamp(32px,4.5vw,46px)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como" style="background:var(--band)"><div class="wrap">
+  <h2>Una alerta, un grupo, 48 horas</h2>
+  <div class="steps">
+    <div><h3>Mandas la alerta</h3><p>Robo, accidente, incendio, emergencia médica, algo sospechoso o pánico. Mantienes presionado el botón rojo para no mandarla por error.</p></div>
+    <div><h3>Les llega a los cercanos</h3><p>Todas las personas con la app a menos de 1 km reciben una notificación, aunque tengan la app cerrada.</p></div>
+    <div><h3>Se arma el chat</h3><p>Ven en el mapa dónde estás y pueden mandar texto, fotos y videos. Una persona al azar queda como admin del grupo.</p></div>
+    <div><h3>Se borra sola</h3><p>A las 48 horas el grupo, el chat y los archivos desaparecen. Antes, si el admin lo borra o se marca como resuelta.</p></div>
+  </div>
+</div></section>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.split p{max-width:34em}
+.vol{display:flex;gap:20px;align-items:center;justify-content:center;background:var(--band);border-radius:20px;padding:32px 20px}
+.side{width:120px;height:300px;background:#08090b;border-radius:28px;position:relative;box-shadow:0 0 0 2px #3a3f47}
+.side i{position:absolute;right:-9px;width:8px;border-radius:4px;background:#5b616b}
+.side .up{top:62px;height:46px;background:var(--sig);box-shadow:0 0 0 6px rgba(255,199,44,.25)}
+.side .dn{top:118px;height:46px}.side .pw{top:186px;height:34px}
+.vol ol{margin:0;padding-left:20px;font-size:16px}
+.vol li{margin-bottom:10px}
+.vol li b{color:var(--sig)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="panico"><div class="wrap split">
+  <div>
+    <h2>Pánico sin abrir la app</h2>
+    <p>Si no tienes tiempo de sacar el celular y buscar la app, mantén presionado el botón de subir volumen unos 2 segundos, aunque la pantalla esté apagada. El celular vibra y manda una alerta de pánico con tu ubicación.</p>
+    <p class="muted">Tienes 5 segundos para cancelarla desde la notificación. Los toques normales siguen subiendo y bajando el volumen. Se activa en Tu cuenta. Si estás escuchando música en otra app, esa app se queda con los botones mientras suene.</p>
+  </div>
+  <div class="vol" aria-label="Botón de subir volumen">
+    <div class="side"><i class="up"></i><i class="dn"></i><i class="pw"></i></div>
+    <ol>
+      <li>Mantén <b>subir volumen</b></li>
+      <li>Espera la vibración, unos 2 s</li>
+      <li>5 s para cancelar</li>
+      <li>Sale la alerta de pánico</li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
+.plan{border-radius:18px;padding:26px;background:var(--card)}
+.plan.paid{background:var(--sig);color:var(--neg)}
+.plan h3{font-size:30px}
+.plan .price{font:700 44px/1 "Barlow Condensed";margin:10px 0 14px}
+.plan .price small{font-size:18px;font-weight:600}
+.plan ul{margin:0;padding-left:20px}
+.plan li{margin-bottom:6px}
+.plan.paid .muted{color:#4a3d10}
+@media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="plan" style="background:var(--band)"><div class="wrap">
+  <h2>Avisar siempre es gratis</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Gratis</h3>
+      <div class="price">$0</div>
+      <ul>
+        <li>Alertas a todos los que estén a menos de 1 km</li>
+        <li>Chat con mapa, fotos y videos</li>
+        <li>Pánico con el botón de volumen</li>
+        <li>Reportar alertas falsas y bloquear personas</li>
+      </ul>
+    </div>
+    <div class="plan paid">
+      <h3>Sin conexión</h3>
+      <div class="price">$30 <small>MXN al mes</small></div>
+      <ul>
+        <li>Si mandas pánico y no tienes internet, la app manda un SMS con tu ubicación a hasta 3 contactos</li>
+        <li>Los contactos se guardan solo en tu celular</li>
+        <li>Pagas con tarjeta dentro de la app y se activa al momento</li>
+        <li>Cancelas cuando quieras</li>
+      </ul>
+      <p class="muted" style="margin:14px 0 0;font-size:15px">El SMS sale del saldo de tu celular.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.install{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
+.install div{border-top:3px solid var(--sig);padding-top:14px}
+.install h3{font-size:22px;margin-bottom:6px}
+.install p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:900px){.install{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.install{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="instalar"><div class="wrap">
+  <h2>Cómo instalarla</h2>
+  <p class="muted" style="max-width:40em">Todavía no está en Play Store, así que se instala con el archivo de la app (APK). Abre esta página desde tu celular Android.</p>
+  <div class="install">
+    <div><h3>Descárgala</h3><p>Toca "Descargar para Android" y se descarga el archivo directo a tu celular.</p></div>
+    <div><h3>Da permiso</h3><p>Si Android pregunta, permite instalar apps de tu navegador. Es normal en apps que no vienen de Play Store.</p></div>
+    <div><h3>Instala y abre</h3><p>Abre el archivo descargado, toca Instalar y abre Alertas Vecinales.</p></div>
+    <div><h3>Crea tu cuenta</h3><p>Confirma tu correo y acepta el permiso de ubicación para recibir alertas cerca de ti.</p></div>
+  </div>
+  <a class="btn dl" href="https://github.com/contrerastomasbaldricnumair-lang/alertas-vecinales/releases/latest/download/alertas-vecinales.apk">Descargar para Android</a>
+</div></section>
+
+<style>
+.priv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:24px}
+.priv h3{font-size:22px;margin-bottom:6px}
+.priv p{margin:0;color:var(--mute);font-size:16px}
+.priv .warn h3{color:var(--red)}
+@media(max-width:720px){.priv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="privacidad" style="background:var(--band)"><div class="wrap">
+  <h2>Privacidad y reglas</h2>
+  <div class="priv">
+    <div class="warn"><h3>No reemplaza al 911</h3><p>Alertas Vecinales avisa a las personas que están cerca de ti, pero no a la policía, a los bomberos ni a una ambulancia. En una emergencia llama primero al 911. No garantizamos que una alerta llegue: depende de tu señal, de tu batería y de que haya personas cerca con la app.</p></div>
+    <div><h3>Qué datos guardamos</h3><p>Tu nombre, tu correo y tu última ubicación conocida. Tu ubicación solo se usa para saber si estás a menos de 1 km de una alerta; nadie más la ve. Si tú mandas una alerta, las personas de ese grupo ven dónde estás mientras la alerta siga activa. También guardamos las alertas, los mensajes, las fotos y los videos que mandas. Tus contactos de emergencia para el SMS sin internet se guardan solo en tu teléfono.</p></div>
+    <div><h3>Cuánto tiempo</h3><p>Cada alerta, con su chat, sus fotos y sus videos, se borra sola a las 48 horas o antes si el admin del grupo la borra. Tu cuenta y tu ubicación se quedan hasta que borres tu cuenta desde "Tu cuenta &gt; Borrar mi cuenta". Al borrarla se elimina todo lo tuyo.</p></div>
+    <div><h3>Quién más ve tu información</h3><p>Las personas de un grupo de alerta ven tu nombre solo si escribes en el chat o si tú reportaste. No vendemos ni compartimos tus datos. Los guardamos en Supabase y las notificaciones pasan por Expo y Firebase (Google). Los pagos del plan Sin conexión los procesa Stripe: la app nunca ve ni guarda los datos de tu tarjeta.</p></div>
+    <div><h3>Reglas de uso</h3><p>No mandes alertas falsas, no acoses a nadie y no subas contenido violento, sexual o ilegal. Si varias personas reportan una alerta tuya como falsa, recibes una falta; con 3 faltas tu cuenta se suspende 30 días. Los mensajes con 3 reportes se ocultan. Puedes bloquear a cualquier persona manteniendo presionado uno de sus mensajes.</p></div>
+    <div><h3>Contacto</h3><p>Dudas, reportes o para pedir que borremos tus datos: <a href="mailto:contrerastomasbaldricnumair@gmail.com">contrerastomasbaldricnumair@gmail.com</a></p></div>
+  </div>
+</div></section>
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer img{width:28px;height:28px;border-radius:7px;vertical-align:middle;margin-right:8px}
+</style>
+<footer><div class="wrap">
+  <span><img src="logo.png" alt="">Alertas Vecinales</span>
+  <span class="muted">En una emergencia, llama primero al 911.</span>
+  <span class="muted">Contacto: <a href="mailto:contrerastomasbaldricnumair@gmail.com">contrerastomasbaldricnumair@gmail.com</a></span>
+</div></footer>
+
+<script>
+{
+  // Enlace de descarga: cámbialo aquí cuando generes un APK nuevo
+  const APK_URL = 'https://github.com/contrerastomasbaldricnumair-lang/alertas-vecinales/releases/latest/download/alertas-vecinales.apk';
+  document.querySelectorAll('a.dl').forEach(a => { a.href = APK_URL; a.rel = 'noopener'; });
+}
+</script>
+</body>
+</html>
