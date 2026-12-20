@@ -53,7 +53,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:16px}
 .stage{position:relative;display:grid;place-items:center;min-height:520px}
 .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,199,44,.35);aspect-ratio:1}
 .ring.r1{width:62%}.ring.r2{width:86%;border-style:dashed;border-color:rgba(255,199,44,.2)}
-.ring b{position:absolute;right:6%;top:6%;font:600 14px Barlow;color:var(--sig);background:var(--bg);padding:2px 8px;border-radius:99px}
+.ring b{z-index:3;position:absolute;right:6%;top:6%;font:600 14px Barlow;color:var(--sig);background:var(--bg);padding:2px 8px;border-radius:99px}
 .phone{position:relative;width:min(270px,70vw);aspect-ratio:9/19;background:#08090b;border-radius:38px;padding:12px;box-shadow:0 0 0 2px #3a3f47,0 30px 60px rgba(0,0,0,.6)}
 .scr{height:100%;border-radius:28px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;font-size:12px}
 .scr .bar{background:var(--red);color:#fff;padding:14px 14px 10px}
@@ -68,6 +68,34 @@ nav .btn{min-height:40px;padding:0 16px;font-size:16px}
 .chat .o{background:var(--card)}
 .chat .m{background:var(--sig);color:var(--neg);align-self:flex-end}
 .chat .o b{display:block;font-size:10px;color:var(--mute)}
+
+.pulse{position:absolute;left:50%;top:50%;width:86%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--sig);opacity:0;scale:.15;animation:pulse 3.6s cubic-bezier(.2,.6,.3,1) infinite}
+.pulse:nth-of-type(2){animation-delay:1.2s}.pulse:nth-of-type(3){animation-delay:2.4s}
+@keyframes pulse{0%{scale:.15;opacity:.9}100%{scale:1;opacity:0}}
+.nb{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#4a505a;box-shadow:0 0 0 3px var(--bg)}
+.nb.lit{animation:lit 1.4s ease-out}
+@keyframes lit{0%{background:var(--sig);box-shadow:0 0 0 3px var(--bg),0 0 0 3px rgba(255,199,44,.8);scale:1.5}100%{background:#4a505a;box-shadow:0 0 0 3px var(--bg),0 0 0 22px rgba(255,199,44,0);scale:1}}
+.chip{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);color:var(--ink);font:600 13px Barlow;padding:6px 10px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.4);opacity:0;translate:0 8px;animation:chip 7.2s ease-in-out infinite}
+.chip.c2{animation-delay:3.6s}
+@keyframes chip{0%,8%{opacity:0;translate:0 8px}14%,42%{opacity:1;translate:0 0}50%,100%{opacity:0;translate:0 -6px}}
+.map u{animation:pin 2s ease-out infinite}
+.map u.u2{animation-delay:1s}
+@keyframes pin{0%{scale:.3;opacity:1}100%{scale:1.6;opacity:0}}
+.phone{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -8px}}
+.chat p{transition:opacity .35s,translate .35s}
+.chat p.hide{opacity:0;translate:0 10px}
+.chat .typing{align-self:flex-start;background:var(--card);display:flex;gap:4px;padding:9px 11px}
+.chat .typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}
+.chat .typing i:nth-child(2){animation-delay:.15s}.chat .typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;translate:0 0}30%{opacity:1;translate:0 -3px}}
+.hero h1,.hero p,.hero .btn,.hero .meta{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span{animation:rise .7s .12s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation-delay:.2s}.hero .btn{animation-delay:.3s}.hero .meta{animation-delay:.38s}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+.btn{transition:translate .15s,box-shadow .15s}
+.btn:hover{translate:0 -2px;box-shadow:0 8px 22px rgba(255,199,44,.25)}
+.btn:active{translate:0 0}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:460px}}
 </style>
 <header class="band hero"><div class="wrap">
@@ -80,10 +108,21 @@ nav .btn{min-height:40px;padding:0 16px;font-size:16px}
   <div class="stage" aria-hidden="true">
     <div class="ring r2"></div>
     <div class="ring r1"><b>1 km</b></div>
+    <span class="pulse"></span><span class="pulse"></span><span class="pulse"></span>
+    <span class="nb" style="left:14%;top:24%"></span>
+    <span class="nb" style="left:82%;top:30%"></span>
+    <span class="nb" style="left:22%;top:74%"></span>
+    <span class="nb" style="left:76%;top:78%"></span>
+    <span class="nb" style="left:6%;top:52%"></span>
+    <span class="nb" style="left:92%;top:58%"></span>
+    <span class="nb" style="left:46%;top:6%"></span>
+    <span class="nb" style="left:56%;top:95%"></span>
+    <span class="chip" style="left:2%;top:14%">Alerta a 230 m</span>
+    <span class="chip c2" style="right:0;top:86%">Alerta a 410 m</span>
     <div class="phone"><div class="scr">
       <div class="bar"><b>Robo</b>Hace 1 min · a 230 m de ti</div>
-      <div class="map"><i></i><u></u><s></s></div>
-      <div class="chat">
+      <div class="map"><i></i><u></u><u class="u2"></u><s></s></div>
+      <div class="chat" id="chat">
         <p class="sys">Se avisó a las personas que están a menos de 1 km.</p>
         <p class="o"><b>Laura</b>Se fueron en una moto roja hacia el parque.</p>
         <p class="m">Ya vi el video, voy saliendo.</p>
@@ -95,17 +134,25 @@ nav .btn{min-height:40px;padding:0 16px;font-size:16px}
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:28px;background:var(--line);border-radius:16px;overflow:hidden}
-.steps div{background:var(--band);padding:22px}
+.steps{position:relative}
+.steps::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--sig);transform-origin:left;scale:0 1;z-index:2;transition:scale 2.4s cubic-bezier(.4,0,.2,1)}
+.steps.on::before{scale:1 1}
+.steps div{background:var(--band);padding:22px;transition:background .5s}
+.steps h3{transition:color .5s}
+.steps.on div:nth-child(1){transition-delay:0s}.steps.on div:nth-child(2),.steps.on div:nth-child(2) h3{transition-delay:.6s}.steps.on div:nth-child(3),.steps.on div:nth-child(3) h3{transition-delay:1.2s}.steps.on div:nth-child(4),.steps.on div:nth-child(4) h3{transition-delay:1.8s}
+.steps.on h3{color:var(--sig)}
+.steps.on div:first-child h3{color:var(--red)}
+.steps div:last-child.gone p{animation:gone 3s 2.6s both}
+@keyframes gone{40%{opacity:.25}100%{opacity:1}}
 .steps h3{font-size:24px;margin-bottom:8px}
 .steps p{margin:0;color:var(--mute);font-size:16px}
-.steps div:first-child h3{color:var(--red)}
 h2{font-size:clamp(32px,4.5vw,46px)}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="como" style="background:var(--band)"><div class="wrap">
   <h2>Una alerta, un grupo, 48 horas</h2>
-  <div class="steps">
+  <div class="steps" id="steps">
     <div><h3>Mandas la alerta</h3><p>Robo, accidente, incendio, emergencia médica, algo sospechoso o pánico. Mantienes presionado el botón rojo para no mandarla por error.</p></div>
     <div><h3>Les llega a los cercanos</h3><p>Todas las personas con la app a menos de 1 km reciben una notificación, aunque tengan la app cerrada.</p></div>
     <div><h3>Se arma el chat</h3><p>Ven en el mapa dónde estás y pueden mandar texto, fotos y videos. Una persona al azar queda como admin del grupo.</p></div>
@@ -116,8 +163,24 @@ h2{font-size:clamp(32px,4.5vw,46px)}
 <style>
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .split p{max-width:34em}
-.vol{display:flex;gap:20px;align-items:center;justify-content:center;background:var(--band);border-radius:20px;padding:32px 20px}
-.side{width:120px;height:300px;background:#08090b;border-radius:28px;position:relative;box-shadow:0 0 0 2px #3a3f47}
+.vol{min-height:380px;display:flex;gap:20px;align-items:center;justify-content:center;background:var(--band);border-radius:20px;padding:32px 20px}
+.side{width:150px;height:300px;flex:none;background:#08090b;border-radius:30px;position:relative;box-shadow:0 0 0 2px #3a3f47;padding:9px}
+.pscr{height:100%;border-radius:22px;background:#050607;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;transition:background .4s;position:relative;overflow:hidden}
+.pscr .hold{position:absolute;width:96px;top:50%;left:50%;translate:-50% -58%;opacity:0;transition:opacity .2s}
+.pscr .hold circle{fill:none;stroke:#2e3239;stroke-width:6}
+.pscr .hold .fill{stroke:var(--sig);stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:center;stroke-linecap:round}
+.pscr .big{font:700 34px/1 "Barlow Condensed";color:var(--ink);position:relative}
+.pscr .small{font-size:12px;color:var(--mute);padding:0 10px;line-height:1.3;position:relative}
+.side.st-hold .hold{opacity:1}
+.side.st-hold .up{translate:-3px 0}
+.side.st-count .pscr{background:#3a0d0b}
+.side.st-sent .pscr{background:var(--red)}
+.side.st-sent .small{color:#fff}
+.side.buzz{animation:buzz .08s linear 6}
+@keyframes buzz{25%{translate:-2px 0}75%{translate:2px 0}}
+.side .up{transition:translate .15s}
+.vol li{transition:color .3s,opacity .3s;opacity:.45}
+.vol li.on{opacity:1;color:var(--ink)}
 .side i{position:absolute;right:-9px;width:8px;border-radius:4px;background:#5b616b}
 .side .up{top:62px;height:46px;background:var(--sig);box-shadow:0 0 0 6px rgba(255,199,44,.25)}
 .side .dn{top:118px;height:46px}.side .pw{top:186px;height:34px}
@@ -132,9 +195,16 @@ h2{font-size:clamp(32px,4.5vw,46px)}
     <p>Si no tienes tiempo de sacar el celular y buscar la app, mantén presionado el botón de subir volumen unos 2 segundos, aunque la pantalla esté apagada. El celular vibra y manda una alerta de pánico con tu ubicación.</p>
     <p class="muted">Tienes 5 segundos para cancelarla desde la notificación. Los toques normales siguen subiendo y bajando el volumen. Se activa en Tu cuenta. Si estás escuchando música en otra app, esa app se queda con los botones mientras suene.</p>
   </div>
-  <div class="vol" aria-label="Botón de subir volumen">
-    <div class="side"><i class="up"></i><i class="dn"></i><i class="pw"></i></div>
-    <ol>
+  <div class="vol" id="vol" aria-label="Demostración del botón de subir volumen">
+    <div class="side">
+      <i class="up"></i><i class="dn"></i><i class="pw"></i>
+      <div class="pscr">
+        <svg class="hold" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="fill" cx="50" cy="50" r="42" pathLength="100"/></svg>
+        <b class="big" id="vbig"></b>
+        <span class="small" id="vsmall"></span>
+      </div>
+    </div>
+    <ol id="vsteps">
       <li>Mantén <b>subir volumen</b></li>
       <li>Espera la vibración, unos 2 s</li>
       <li>5 s para cancelar</li>
@@ -237,6 +307,95 @@ footer img{width:28px;height:28px;border-radius:7px;vertical-align:middle;margin
   // Enlace de descarga: cámbialo aquí cuando generes un APK nuevo
   const APK_URL = 'https://github.com/contrerastomasbaldricnumair-lang/alertas-vecinales/releases/latest/download/alertas-vecinales.apk';
   document.querySelectorAll('a.dl').forEach(a => { a.href = APK_URL; a.rel = 'noopener'; });
+}
+</script>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // Vecinos que se iluminan cuando les llega la onda
+  const nbs = [...document.querySelectorAll('.nb')];
+  if (!reduce) {
+    const PERIOD = 1200, TRAVEL = 3600;
+    nbs.forEach(nb => {
+      const dx = parseFloat(nb.style.left) - 50, dy = parseFloat(nb.style.top) - 50;
+      const d = Math.min(1, Math.hypot(dx, dy) / 43);
+      const t0 = Math.pow(d, .6) * TRAVEL * .55;
+      const fire = () => { nb.classList.remove('lit'); void nb.offsetWidth; nb.classList.add('lit'); };
+      setTimeout(() => { fire(); setInterval(fire, PERIOD * 3); }, t0);
+    });
+  }
+
+  // Chat del celular: mensajes que van llegando
+  const chat = document.getElementById('chat');
+  const msgs = [...chat.querySelectorAll('p')];
+  async function chatLoop() {
+    while (true) {
+      msgs.forEach(m => { m.classList.add('hide'); m.style.display = 'none'; });
+      await wait(600);
+      for (const m of msgs) {
+        let t = null;
+        if (!m.classList.contains('sys')) {
+          t = document.createElement('p');
+          t.className = 'typing' + (m.classList.contains('m') ? ' me' : '');
+          t.innerHTML = '<i></i><i></i><i></i>';
+          if (m.classList.contains('m')) { t.style.alignSelf = 'flex-end'; t.style.background = 'rgba(255,199,44,.35)'; }
+          chat.appendChild(t);
+          await wait(1100);
+          t.remove();
+        }
+        m.style.display = ''; chat.appendChild(m);
+        requestAnimationFrame(() => requestAnimationFrame(() => m.classList.remove('hide')));
+        await wait(m.classList.contains('sys') ? 900 : 1300);
+      }
+      await wait(4000);
+    }
+  }
+  if (!reduce) chatLoop();
+
+  // Recorrido de "Una alerta, un grupo, 48 horas"
+  const steps = document.getElementById('steps');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { steps.classList.add('on'); io.disconnect(); }
+  }), { threshold: .35 });
+  io.observe(steps);
+
+  // Demostración del botón de pánico
+  const side = document.querySelector('#vol .side');
+  const fill = side.querySelector('.fill');
+  const big = document.getElementById('vbig'), small = document.getElementById('vsmall');
+  const lis = [...document.querySelectorAll('#vsteps li')];
+  const step = i => lis.forEach((l, k) => l.classList.toggle('on', k === i));
+  const state = c => side.className = 'side ' + c;
+  function finalState() { state('st-sent'); big.textContent = '¡Enviada!'; small.textContent = 'Se avisó a las personas cerca de ti'; lis.forEach(l => l.classList.add('on')); }
+  let running = false;
+  async function panicLoop() {
+    running = true;
+    while (running) {
+      state(''); step(-1); big.textContent = ''; small.textContent = 'Pantalla apagada';
+      fill.style.transition = 'none'; fill.style.strokeDashoffset = 100;
+      await wait(1400);
+      state('st-hold'); step(0); small.textContent = '';
+      big.textContent = '';
+      void fill.getBoundingClientRect();
+      fill.style.transition = 'stroke-dashoffset 2s linear'; fill.style.strokeDashoffset = 0;
+      await wait(2000);
+      step(1); side.classList.add('buzz'); await wait(500);
+      state('st-count'); step(2);
+      for (let n = 5; n > 0; n--) { big.textContent = n; small.textContent = 'Toca Cancelar si fue un error'; await wait(800); }
+      step(3); state('st-sent'); big.textContent = '¡Enviada!'; small.textContent = 'Se avisó a las personas cerca de ti';
+      await wait(3200);
+    }
+  }
+  if (reduce) finalState();
+  else {
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !running) panicLoop();
+    }), { threshold: .4 });
+    vio.observe(side);
+  }
 }
 </script>
 </body>
