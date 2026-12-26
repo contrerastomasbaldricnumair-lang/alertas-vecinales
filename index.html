@@ -103,7 +103,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:16px}
     <h1>Alertas Vecinales<span>Avisa en segundos a quien está a menos de 1 km de ti.</span></h1>
     <p>Mandas una alerta y la app avisa a todas las personas que están cerca en ese momento. Se abre un chat con tu ubicación en el mapa, fotos y videos, para que alguien pueda ayudarte o enterarse de lo que pasa.</p>
     <a class="btn dl" href="https://github.com/contrerastomasbaldricnumair-lang/alertas-vecinales/releases/latest/download/alertas-vecinales.apk">Descargar para Android</a>
-    <div class="meta muted">Gratis · Android · versión 1.0.0 · APK de 112 MB</div>
+    <div class="meta muted">Gratis · Android · se instala con un archivo APK</div>
   </div>
   <div class="stage" aria-hidden="true">
     <div class="ring r2"></div>
@@ -154,9 +154,9 @@ h2{font-size:clamp(32px,4.5vw,46px)}
   <h2>Una alerta, un grupo, 48 horas</h2>
   <div class="steps" id="steps">
     <div><h3>Mandas la alerta</h3><p>Robo, accidente, incendio, emergencia médica, algo sospechoso o pánico. Mantienes presionado el botón rojo para no mandarla por error.</p></div>
-    <div><h3>Les llega a los cercanos</h3><p>Todas las personas con la app a menos de 1 km reciben una notificación, aunque tengan la app cerrada.</p></div>
-    <div><h3>Se arma el chat</h3><p>Ven en el mapa dónde estás y pueden mandar texto, fotos y videos. Una persona al azar queda como admin del grupo.</p></div>
-    <div><h3>Se borra sola</h3><p>A las 48 horas el grupo, el chat y los archivos desaparecen. Antes, si el admin lo borra o se marca como resuelta.</p></div>
+    <div><h3>Les llega a los cercanos</h3><p>Todas las personas con la app a menos de 1 km reciben una notificación, aunque tengan la app cerrada. Cuenta quien la haya abierto en los últimos 7 días.</p></div>
+    <div><h3>Se arma el chat</h3><p>Ven en el mapa dónde estás y pueden mandar texto, fotos y videos. Si participas, te llegan los mensajes como notificación.</p></div>
+    <div><h3>Se borra sola</h3><p>A las 48 horas el grupo, el chat y los archivos desaparecen. Un pánico solo lo puede cerrar o borrar quien pidió ayuda.</p></div>
   </div>
 </div></section>
 
@@ -193,7 +193,7 @@ h2{font-size:clamp(32px,4.5vw,46px)}
   <div>
     <h2>Pánico sin abrir la app</h2>
     <p>Si no tienes tiempo de sacar el celular y buscar la app, mantén presionado el botón de subir volumen unos 2 segundos, aunque la pantalla esté apagada. El celular vibra y manda una alerta de pánico con tu ubicación.</p>
-    <p class="muted">Tienes 5 segundos para cancelarla desde la notificación. Los toques normales siguen subiendo y bajando el volumen. Se activa en Tu cuenta. Si estás escuchando música en otra app, esa app se queda con los botones mientras suene.</p>
+    <p class="muted">Tienes 5 segundos para cancelarla desde la notificación. Los toques normales siguen subiendo y bajando el volumen. Se activa en Tu cuenta. Si estás escuchando música en otra app, esa app se queda con los botones mientras suene. Si reinicias el celular, toca el aviso que te llega para volver a activarlo.</p>
   </div>
   <div class="vol" id="vol" aria-label="Demostración del botón de subir volumen">
     <div class="side">
@@ -235,6 +235,7 @@ h2{font-size:clamp(32px,4.5vw,46px)}
         <li>Alertas a todos los que estén a menos de 1 km</li>
         <li>Chat con mapa, fotos y videos</li>
         <li>Pánico con el botón de volumen</li>
+        <li>Botón para llamar al 911, que no necesita internet</li>
         <li>Reportar alertas falsas y bloquear personas</li>
       </ul>
     </div>
@@ -244,8 +245,8 @@ h2{font-size:clamp(32px,4.5vw,46px)}
       <ul>
         <li>Si mandas pánico y no tienes internet, la app manda un SMS con tu ubicación a hasta 3 contactos</li>
         <li>Los contactos se guardan solo en tu celular</li>
-        <li>Pagas con tarjeta dentro de la app y se activa al momento</li>
-        <li>Cancelas cuando quieras</li>
+        <li>Se paga con Google Play y lo cancelas cuando quieras</li>
+        <li>Podrás contratarlo cuando la app esté en Google Play</li>
       </ul>
       <p class="muted" style="margin:14px 0 0;font-size:15px">El SMS sale del saldo de tu celular.</p>
     </div>
@@ -267,7 +268,7 @@ h2{font-size:clamp(32px,4.5vw,46px)}
     <div><h3>Descárgala</h3><p>Toca "Descargar para Android" y se descarga el archivo directo a tu celular.</p></div>
     <div><h3>Da permiso</h3><p>Si Android pregunta, permite instalar apps de tu navegador. Es normal en apps que no vienen de Play Store.</p></div>
     <div><h3>Instala y abre</h3><p>Abre el archivo descargado, toca Instalar y abre Alertas Vecinales.</p></div>
-    <div><h3>Crea tu cuenta</h3><p>Confirma tu correo y acepta el permiso de ubicación para recibir alertas cerca de ti.</p></div>
+    <div><h3>Crea tu cuenta</h3><p>Escribe el código que te llega por correo. Acepta los permisos de ubicación y notificaciones para recibir alertas.</p></div>
   </div>
   <a class="btn dl" href="https://github.com/contrerastomasbaldricnumair-lang/alertas-vecinales/releases/latest/download/alertas-vecinales.apk">Descargar para Android</a>
 </div></section>
@@ -283,10 +284,10 @@ h2{font-size:clamp(32px,4.5vw,46px)}
   <h2>Privacidad y reglas</h2>
   <div class="priv">
     <div class="warn"><h3>No reemplaza al 911</h3><p>Alertas Vecinales avisa a las personas que están cerca de ti, pero no a la policía, a los bomberos ni a una ambulancia. En una emergencia llama primero al 911. No garantizamos que una alerta llegue: depende de tu señal, de tu batería y de que haya personas cerca con la app.</p></div>
-    <div><h3>Qué datos guardamos</h3><p>Tu nombre, tu correo y tu última ubicación conocida. Tu ubicación solo se usa para saber si estás a menos de 1 km de una alerta; nadie más la ve. Si tú mandas una alerta, las personas de ese grupo ven dónde estás mientras la alerta siga activa. También guardamos las alertas, los mensajes, las fotos y los videos que mandas. Tus contactos de emergencia para el SMS sin internet se guardan solo en tu teléfono.</p></div>
-    <div><h3>Cuánto tiempo</h3><p>Cada alerta, con su chat, sus fotos y sus videos, se borra sola a las 48 horas o antes si el admin del grupo la borra. Tu cuenta y tu ubicación se quedan hasta que borres tu cuenta desde "Tu cuenta &gt; Borrar mi cuenta". Al borrarla se elimina todo lo tuyo.</p></div>
-    <div><h3>Quién más ve tu información</h3><p>Las personas de un grupo de alerta ven tu nombre solo si escribes en el chat o si tú reportaste. No vendemos ni compartimos tus datos. Los guardamos en Supabase y las notificaciones pasan por Expo y Firebase (Google). Los pagos del plan Sin conexión los procesa Stripe: la app nunca ve ni guarda los datos de tu tarjeta.</p></div>
-    <div><h3>Reglas de uso</h3><p>No mandes alertas falsas, no acoses a nadie y no subas contenido violento, sexual o ilegal. Si varias personas reportan una alerta tuya como falsa, recibes una falta; con 3 faltas tu cuenta se suspende 30 días. Los mensajes con 3 reportes se ocultan. Puedes bloquear a cualquier persona manteniendo presionado uno de sus mensajes.</p></div>
+    <div><h3>Qué datos guardamos</h3><p>Tu nombre, tu correo y tu última ubicación conocida, que también se guarda en tu teléfono. Tu ubicación solo se usa para saber si estás a menos de 1 km de una alerta; nadie más la ve. Se actualiza mientras usas la app; con la app cerrada solo se consulta si activaste el pánico con el botón de volumen y lo usas. Si tú mandas una alerta, las personas de ese grupo ven dónde estás mientras la alerta siga activa. También guardamos las alertas, los mensajes, las fotos y los videos que mandas. Tus contactos de emergencia para el SMS sin internet se guardan solo en tu teléfono.</p></div>
+    <div><h3>Cuánto tiempo</h3><p>Cada alerta, con su chat, sus fotos y sus videos, se borra sola a las 48 horas o antes si la borra el admin del grupo (en un pánico, solo quien pidió ayuda). Tu cuenta y tu ubicación se quedan hasta que borres tu cuenta desde "Tu cuenta &gt; Borrar mi cuenta". Al borrarla se elimina todo lo tuyo, pero el plan de paga se cancela aparte, en Google Play. <a href="borrar-cuenta.html">Cómo borrar tu cuenta</a></p></div>
+    <div><h3>Quién más ve tu información</h3><p>Las personas de un grupo de alerta ven tu nombre solo si escribes en el chat o si tú reportaste. No vendemos tus datos ni los usamos para publicidad. Los guardamos en Supabase, las notificaciones pasan por Expo y Firebase (Google) y el mapa se descarga de OpenStreetMap, que recibe la zona que estás viendo. El plan Sin conexión lo cobra Google Play: nosotros solo guardamos el comprobante de la compra, nunca los datos de tu tarjeta.</p></div>
+    <div><h3>Reglas de uso</h3><p>No mandes alertas falsas, no acoses a nadie y no subas contenido violento, sexual o ilegal. Si al menos 3 personas reportan una alerta tuya como falsa, puedes recibir una falta; con 3 faltas tu cuenta se suspende 30 días, aunque todavía puedes mandar un pánico al día. Los mensajes con 3 reportes se ocultan. Puedes bloquear a cualquier persona manteniendo presionado uno de sus mensajes: no recibes sus alertas ni ella las tuyas. <a href="privacidad.html">Aviso completo</a></p></div>
     <div><h3>Contacto</h3><p>Dudas, reportes o para pedir que borremos tus datos: <a href="mailto:contrerastomasbaldricnumair@gmail.com">contrerastomasbaldricnumair@gmail.com</a></p></div>
   </div>
 </div></section>
